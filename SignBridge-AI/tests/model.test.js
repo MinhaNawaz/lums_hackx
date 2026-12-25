@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {features, classify, validate, trainedLabels} from '../model.js';
+const vec=n=>Array(63).fill(n);
+const data={hello:Array.from({length:13},()=>vec(0.1)),water:Array.from({length:13},()=>vec(-0.1))};
+test('features normalize translation and scale',()=>{const pose=Array.from({length:21},(_,i)=>({x:i*.1,y:i*.03,z:i*.01}));const shifted=pose.map(p=>({x:p.x*2+3,y:p.y*2-1,z:p.z*2+9}));const a=features(pose),b=features(shifted);assert.equal(a.length,63);assert.ok(a.every((x,i)=>Math.abs(x-b[i])<1e-9))});
+test('no predictions without two trained labels',()=>assert.equal(classify(vec(.1),{hello:data.hello}),null));
+test('predict known example',()=>assert.equal(classify(vec(.1),data).label,'hello'));
+test('reject unfamiliar vector',()=>assert.equal(classify(vec(.8),data).label,null));
+test('reject ambiguous vector',()=>assert.equal(classify(vec(0),data).label,null));
+test('leave-one-out evaluates all qualified samples',()=>assert.deepEqual(validate(data),{correct:26,total:26}));
+test('short sample sets are untrained',()=>assert.deepEqual(trainedLabels({hello:[vec(.1)]}),[]));

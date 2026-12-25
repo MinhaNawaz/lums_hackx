@@ -1,0 +1,6 @@
+Automated checks performed:
+- 7/7 Node.js classifier tests passed (synthetic data).
+- JavaScript syntax check passed.
+- All referenced DOM element IDs verified.
+- Python localhost HTTP server and static assets verified.
+Limitations: browser executable is unavailable in the build environment. Live webcam, CDN download, microphone, Urdu voice, sign clips, and browser rendering have not been tested end-to-end. Run these on your own Chrome laptop; no verified PSL dataset or clip bundle has been provided.
